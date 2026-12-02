@@ -21,7 +21,7 @@ app.use(session({ name:"scope_tester.sid", secret:process.env.SESSION_SECRET, re
 app.use(express.static(path.join(__dirname,"public")));
 function randomState(){ return crypto.randomBytes(24).toString("hex"); }
 function selectedScopes(raw){
-  const values=String(raw||"").split(/[\\s,]+/).filter(Boolean), unique=[...new Set(values)];
+  const values=String(raw||"").split(/[\s,]+/).filter(Boolean), unique=[...new Set(values)];
   if(!unique.length) throw new Error("Select at least one scope.");
   const invalid=unique.filter(scope=>!SCOPE_NAMES.has(scope));
   if(invalid.length) throw new Error(`Unsupported or excluded scope(s): ${invalid.join(", ")}`);
