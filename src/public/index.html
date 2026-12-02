@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111318">
+<title>Discord OAuth2 Scope Lab</title><link rel="stylesheet" href="/style.css">
+</head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="/"><span class="brand-icon">D</span><span>OAuth2 <b>Scope Lab</b></span></a><span class="status"><i></i> Discord API v10</span></header>
+<main>
+<section class="hero"><div class="eyebrow">DEVELOPER TOOLKIT <span>•</span> NO BOT SCOPE</div>
+<h1>Test Discord<br><em>OAuth2 scopes.</em></h1>
+<p class="intro">Authorize your Discord account, inspect the granted scopes, and test the API access each scope provides. Your bot token is configured separately.</p>
+<div class="hero-actions"><button class="primary" id="authorizeAll">Authorize selected scopes <span>↗</span></button><button class="secondary" id="selectAll">Select all</button><button class="secondary" id="clearAll">Clear</button></div><div id="notice" class="notice hidden"></div></section>
+<section class="workspace"><div class="section-head"><div><div class="eyebrow">01 / CONFIGURE</div><h2>Scope selection</h2></div><div class="counter"><b id="selectedCount">0</b> selected</div></div><div id="scopeGroups" class="scope-groups"></div></section>
+<section class="workspace results"><div class="section-head"><div><div class="eyebrow">02 / AUTHORIZATION</div><h2>Session & results</h2></div><span id="connectionPill" class="pill">Not connected</span></div>
+<div id="profile" class="profile empty"><div class="profile-mark">◎</div><div><b>No Discord account connected</b><p>Choose scopes above and authorize to begin testing.</p></div></div>
+<div id="granted" class="granted"></div><div id="testResults" class="test-results"></div><button id="logout" class="secondary hidden">Disconnect session</button></section>
+<section class="footnote"><b>Scope notes</b><p>Some scopes are restricted, legacy, or intended for Discord's local RPC client. A successful OAuth grant does not guarantee access to every related endpoint. The tester avoids destructive actions and never requests the <code>bot</code> scope.</p></section>
+</main><footer><span>DISCORD OAUTH2 SCOPE LAB</span><span>Node.js · Express · discord.js</span></footer></div><script src="/app.js" defer></script></body></html>
